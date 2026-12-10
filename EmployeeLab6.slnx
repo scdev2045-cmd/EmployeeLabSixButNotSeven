@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="BankServices/BankServices.csproj" />
+  <Project Path="Decorators/Decorators.csproj" />
+  <Project Path="EmployeeLab6/EmployeeLab6.csproj" />
+  <Project Path="Employees/Employees.csproj" />
+</Solution>
