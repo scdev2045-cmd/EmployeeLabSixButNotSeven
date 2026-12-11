@@ -1,6 +1,6 @@
 <Solution>
-  <Project Path="BankServices/BankServices.csproj" />
-  <Project Path="Decorators/Decorators.csproj" />
-  <Project Path="EmployeeLab6/EmployeeLab6.csproj" />
-  <Project Path="Employees/Employees.csproj" />
+  <Project Path="BankServices/BankServices.csproj" Id="3170f331-4b01-4a67-a63b-70a3b9f1a02f" />
+  <Project Path="Decorators/Decorators.csproj" Id="a19d9302-5b9d-4b17-a4eb-92675aca2723" />
+  <Project Path="EmployeeLab6/EmployeeLab6.csproj" Id="6f2a1b41-9419-477f-a8eb-92424b2f96f5" />
+  <Project Path="Employees/Employees.csproj" Id="cd0238b1-16ad-470f-a454-affdfa4fba56" />
 </Solution>

@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
+
 namespace EmployeeLab6.Decorators
 {
     /// <summary>
@@ -11,11 +12,6 @@ namespace EmployeeLab6.Decorators
     /// </summary>
     public class AcademicDegree : EmployeeDecorator
     {
-        /// <summary>
-        /// Уникальный ключ характеристики наличия учёной степени.
-        /// </summary>
-        public const string FeatureKeyName = "AcademicDegree";
-
         /// <summary>
         /// Получает область наук, по которой защищена диссертация.
         /// </summary>
@@ -52,7 +48,7 @@ namespace EmployeeLab6.Decorators
             string scienceArea,
             string dissertationTitle,
             int? year)
-            : base(innerInfo, FeatureKeyName)
+            : base(innerInfo)
         {
             if (year.HasValue && (year.Value < 1 || year.Value > DateTime.Today.Year))
             {

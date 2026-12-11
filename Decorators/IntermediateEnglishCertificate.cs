@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Globalization;
 
+
 namespace EmployeeLab6.Decorators
 {
     /// <summary>
@@ -13,11 +14,6 @@ namespace EmployeeLab6.Decorators
     /// </summary>
     public class IntermediateEnglishCertificate : EmployeeDecorator
     {
-        /// <summary>
-        /// Уникальный ключ характеристики знания английского языка уровня Intermediate.
-        /// </summary>
-        public const string FeatureKeyName = "EnglishIntermediate";
-
         /// <summary>
         /// Получает наименование подтверждающего сертификата.
         /// </summary>
@@ -48,16 +44,13 @@ namespace EmployeeLab6.Decorators
         }
 
         /// <summary>
-        /// Создаёт декоратор знания английского языка уровня Intermediate.
+        /// Создаёт декоратор знания английского языка уровня Intermediate поверх существующего описания.
         /// </summary>
         /// <param name="innerInfo">Предыдущее описание сотрудника.</param>
         /// <param name="examinationTitle">Наименование сертификата (может быть пустым или <c>null</c>).</param>
         /// <param name="certificateDate">Дата выдачи сертификата не позднее сегодняшнего дня либо <c>null</c>.</param>
         /// <exception cref="System.ArgumentNullException">
         /// Выбрасывается, если параметр <paramref name="innerInfo"/> равен <c>null</c>.
-        /// </exception>
-        /// <exception cref="System.InvalidOperationException">
-        /// Выбрасывается, если характеристика английского Intermediate уже добавлена сотруднику.
         /// </exception>
         /// <exception cref="System.ArgumentOutOfRangeException">
         /// Выбрасывается, если указанная дата находится в будущем.
@@ -66,14 +59,8 @@ namespace EmployeeLab6.Decorators
             IEmployeeInfo innerInfo,
             string examinationTitle,
             DateTime? certificateDate)
-            : base(innerInfo, FeatureKeyName)
+            : base(innerInfo)
         {
-            if (innerInfo.HasFeature(FeatureKeyName))
-            {
-                throw new InvalidOperationException(
-                    "Сотруднику уже добавлено знание английского языка уровня Intermediate.");
-            }
-
             if (certificateDate.HasValue && certificateDate.Value.Date > DateTime.Today)
             {
                 throw new ArgumentOutOfRangeException(

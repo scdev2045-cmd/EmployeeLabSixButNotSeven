@@ -8,6 +8,7 @@ using EmployeeLab6.BankServices;
 using EmployeeLab6.Decorators;
 using EmployeeLab6.Employees;
 
+
 namespace EmployeeLab6
 {
     internal class Program
@@ -18,7 +19,7 @@ namespace EmployeeLab6
 
             while (true)
             {
-                Console.WriteLine();
+                Console.Clear();
                 Console.WriteLine("1 - Добавить сотрудника");
                 Console.WriteLine("2 - Добавить знание английского Intermediate");
                 Console.WriteLine("3 - Добавить учёную степень");
@@ -31,6 +32,8 @@ namespace EmployeeLab6
                 {
                     return;
                 }
+
+                Console.Clear();
 
                 switch (command)
                 {
@@ -53,6 +56,8 @@ namespace EmployeeLab6
                         Console.WriteLine("Неизвестная команда. Введите число от 0 до 5.");
                         break;
                 }
+
+                PauseBeforeClear();
             }
         }
 
@@ -123,12 +128,6 @@ namespace EmployeeLab6
             Employee employee = ChooseEmployee(employees);
             if (employee == null)
             {
-                return;
-            }
-
-            if (employee.HasFeature(IntermediateEnglishCertificate.FeatureKeyName))
-            {
-                Console.WriteLine("У этого сотрудника уже добавлен английский уровня Intermediate.");
                 return;
             }
 
@@ -290,6 +289,13 @@ namespace EmployeeLab6
                     "; базовая зарплата: " + employee.BaseSalary.ToString("F2") +
                     "; к выплате: " + employee.CalculateSalary().ToString("F2"));
             }
+        }
+
+        private static void PauseBeforeClear()
+        {
+            Console.WriteLine();
+            Console.Write("Нажмите Enter, чтобы вернуться в меню...");
+            Console.ReadLine();
         }
 
         private static string ReadLineTrimmed(string prompt)

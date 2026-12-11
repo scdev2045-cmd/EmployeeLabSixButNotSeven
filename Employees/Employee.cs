@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using EmployeeLab6.Decorators;
 using EmployeeLab6.BankServices;
 
+
 namespace EmployeeLab6.Employees
 {
     /// <summary>
@@ -113,18 +114,6 @@ namespace EmployeeLab6.Employees
         public virtual string GetInfo()
         {
             return _info.GetInfo();
-        }
-
-        /// <summary>
-        /// Проверяет, добавлена ли сотруднику характеристика с указанным ключом.
-        /// </summary>
-        /// <param name="featureKey">Текстовый ключ проверяемой характеристики.</param>
-        /// <returns>
-        /// Возвращает <c>true</c>, если характеристика уже добавлена; иначе — <c>false</c>.
-        /// </returns>
-        public virtual bool HasFeature(string featureKey)
-        {
-            return _info.HasFeature(featureKey);
         }
 
         /// <summary>

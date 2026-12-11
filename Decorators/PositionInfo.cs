@@ -39,15 +39,5 @@ namespace EmployeeLab6.Decorators
         {
             return _positionTitle;
         }
-
-        /// <summary>
-        /// Проверяет наличие характеристики в базовом описании должности.
-        /// </summary>
-        /// <param name="featureKey">Текстовый ключ проверяемой характеристики.</param>
-        /// <returns>Всегда возвращает <c>false</c>, так как базовое описание не содержит декораторов.</returns>
-        public virtual bool HasFeature(string featureKey)
-        {
-            return false;
-        }
     }
 }
